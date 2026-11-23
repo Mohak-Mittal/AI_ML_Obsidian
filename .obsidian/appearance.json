@@ -1,0 +1,16 @@
+{
+  "theme": "obsidian",
+  "cssTheme": "",
+  "accentColor": "#00e5ff",
+  "baseFontSize": 16,
+  "interfaceFontFamily": "Inter, Segoe UI, system-ui, sans-serif",
+  "textFontFamily": "Inter, Segoe UI, system-ui, sans-serif",
+  "monospaceFontFamily": "JetBrains Mono, Fira Code, Consolas, monospace",
+  "translucency": true,
+  "nativeMenus": false,
+  "showViewHeader": true,
+  "showRibbon": true,
+  "enabledCssSnippets": [
+    "graph-style"
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "collapse-filter": false,
+  "search": "path:\"AI ML/Level 01 - Mathematical Foundations\"  ",
+  "showTags": false,
+  "showAttachments": true,
+  "hideUnresolved": false,
+  "showOrphans": false,
+  "collapse-color-groups": true,
+  "colorGroups": [
+    {
+      "query": "file:\"00 - Start Here\"",
+      "color": {
+        "a": 1,
+        "rgb": 16777215
+      }
+    },
+    {
+      "query": "file:\"Study Guide\"",
+      "color": {
+        "a": 1,
+        "rgb": 16777215
+      }
+    },
+    {
+      "query": "file:README",
+      "color": {
+        "a": 1,
+        "rgb": 11075583
+      }
+    },
+    {
+      "query": "path:\"Level 01 -\"",
+      "color": {
+        "a": 1,
+        "rgb": 58879
+      }
+    },
+    {
+      "query": "path:\"Level 02 -\"",
+      "color": {
+        "a": 1,
+        "rgb": 1960374
+      }
+    },
+    {
+      "query": "path:\"Level 03 -\"",
+      "color": {
+        "a": 1,
+        "rgb": 2718207
+      }
+    },
+    {
+      "query": "path:\"Level 04 -\"",
+      "color": {
+        "a": 1,
+        "rgb": 47316
+      }
+    },
+    {
+      "query": "path:\"Level 05 -\"",
+      "color": {
+        "a": 1,
+        "rgb": 8146431
+      }
+    },
+    {
+      "query": "path:\"Level 06 -\"",
+      "color": {
+        "a": 1,
+        "rgb": 1638399
+      }
+    },
+    {
+      "query": "path:\"Level 07 -\"",
+      "color": {
+        "a": 1,
+        "rgb": 5467646
+      }
+    },
+    {
+      "query": "path:\"Level 08 -\"",
+      "color": {
+        "a": 1,
+        "rgb": 6942894
+      }
+    },
+    {
+      "query": "path:\"Level 09 -\"",
+      "color": {
+        "a": 1,
+        "rgb": 4244735
+      }
+    },
+    {
+      "query": "path:\"Level 10 -\"",
+      "color": {
+        "a": 1,
+        "rgb": 11766015
+      }
+    },
+    {
+      "query": "path:\"Level 11 -\"",
+      "color": {
+        "a": 1,
+        "rgb": 16755520
+      }
+    }
+  ],
+  "collapse-display": true,
+  "showArrow": false,
+  "textFadeMultiplier": -1.5,
+  "nodeSizeMultiplier": 1.2,
+  "lineSizeMultiplier": 0.5,
+  "collapse-forces": true,
+  "centerStrength": 0.176158727608643,
+  "repelStrength": 18.016135881104,
+  "linkStrength": 0,
+  "linkDistance": 500,
+  "scale": 0.02409530171822363,
+  "close": true
+}

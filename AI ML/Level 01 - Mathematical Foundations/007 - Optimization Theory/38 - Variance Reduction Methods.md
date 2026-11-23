@@ -1,0 +1,68 @@
+---
+title: "Variance Reduction Methods"
+status: not-started
+type: ai-concept
+level: "Level 01 - Mathematical Foundations"
+parent_topic: "007 - Optimization Theory"
+tags:
+  - ai-ml
+  - ai-ml-mastery
+---
+
+# Variance Reduction Methods
+
+## 1. What is it?
+
+
+## 2. Why does it exist?
+
+
+## 3. When should I use it?
+
+
+## 4. How does it work?
+
+
+## 5. Syntax, rules and mathematics
+
+
+## 6. Parameters, hyperparameters and outputs
+
+*(Only when applicable.)*
+
+
+## 7. My practical examples
+
+```python
+# Write and test my own code here
+```
+
+## 8. Common mistakes
+
+
+## 9. Edge cases
+
+
+## 10. Related concepts
+
+
+## 11. My personal notes
+
+
+## 12. Mastery checklist
+
+- [ ] I understand the concept.
+- [ ] I can explain it in my own words.
+- [ ] I can write code without copying.
+- [ ] I understand its edge cases.
+- [ ] I can debug mistakes.
+- [ ] I can apply it in a practical problem.
+
+---
+
+## Navigation
+
+- **Previous concept:** [[Level 01 - Mathematical Foundations/007 - Optimization Theory/37 - Stochastic Optimization|Stochastic Optimization]]
+- **Next concept:** [[Level 01 - Mathematical Foundations/007 - Optimization Theory/39 - Momentum and Acceleration Theory|Momentum and Acceleration Theory]]
+- **Parent topic:** [[Level 01 - Mathematical Foundations/007 - Optimization Theory/00 - README|007 - Optimization Theory]]
+- **Parent level:** Level 01 - Mathematical Foundations

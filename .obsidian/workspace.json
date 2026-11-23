@@ -1,0 +1,249 @@
+{
+  "main": {
+    "id": "2147c67aec4e414e",
+    "type": "split",
+    "children": [
+      {
+        "id": "9b618be468f4453e",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "d397008e04bc5230",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "AI ML/00 - Start Here.md",
+                "mode": "preview",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "00 - Start Here"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "f808419ec084bc31",
+    "type": "split",
+    "children": [
+      {
+        "id": "8817594895ed4c3a",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "253a4642861ca563",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "1887e8acef3a8096",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "a64eba8c785b34e5",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 247.10000610351562
+  },
+  "right": {
+    "id": "5134e5669b7de19c",
+    "type": "split",
+    "children": [
+      {
+        "id": "b01d824cb9aac281",
+        "type": "tabs",
+        "dimension": 44.73039215686274,
+        "children": [
+          {
+            "id": "0e4e8293148e634a",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "AI ML/00 - Start Here.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "9f5bd8d2f63d01fe",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "5ebc7e550ca557c5",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "91738b5b018e0ad5",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "84fef4fff88e1abb",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          }
+        ]
+      },
+      {
+        "id": "e022df9494db6a4c",
+        "type": "tabs",
+        "dimension": 55.26960784313726,
+        "children": [
+          {
+            "id": "35f5cd512ccf56c2",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Graph view"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 279.9000244140625
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "random-note:Open random note": false,
+      "workspaces:Manage workspace layouts": false,
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "253a4642861ca563",
+  "lastOpenFiles": [
+    "AI ML/00 - Start Here.md",
+    "AI ML/01 - Study Guide.md",
+    "AI ML/Level 01 - Mathematical Foundations/00 - README.md",
+    "Learning",
+    "Canvas/All Level Visual.canvas",
+    "AI ML/Level 15 - Responsible AI Safety and Interpretability/140 - AI Governance Law and Society/25 - Responsible AI Practice in Organizations.md",
+    "AI ML/Level 15 - Responsible AI Safety and Interpretability/140 - AI Governance Law and Society/24 - Global AI Governance.md",
+    "AI ML/Level 15 - Responsible AI Safety and Interpretability/140 - AI Governance Law and Society/23 - Open-Source AI Debate.md",
+    "AI ML/Level 15 - Responsible AI Safety and Interpretability/140 - AI Governance Law and Society/22 - Surveillance and Civil Liberties.md",
+    "AI ML/Level 15 - Responsible AI Safety and Interpretability/140 - AI Governance Law and Society/21 - Military and Dual-Use AI.md",
+    "AI ML/Level 15 - Responsible AI Safety and Interpretability/140 - AI Governance Law and Society/20 - AI in Democracy and Elections.md",
+    "AI ML/Level 15 - Responsible AI Safety and Interpretability/140 - AI Governance Law and Society/19 - Digital Divide and Access.md",
+    "AI ML/Level 15 - Responsible AI Safety and Interpretability/140 - AI Governance Law and Society/18 - Environmental Impact of AI.md",
+    "AI ML/Level 15 - Responsible AI Safety and Interpretability/140 - AI Governance Law and Society/17 - Economic Impact of AI.md",
+    "AI ML/Level 15 - Responsible AI Safety and Interpretability/140 - AI Governance Law and Society/16 - Labor Market Effects of AI.md",
+    "AI ML/Level 15 - Responsible AI Safety and Interpretability/140 - AI Governance Law and Society/15 - Deepfakes and Misinformation.md",
+    "AI ML/Level 15 - Responsible AI Safety and Interpretability/140 - AI Governance Law and Society/14 - Content Provenance and Watermarking.md",
+    "AI ML/Level 15 - Responsible AI Safety and Interpretability/140 - AI Governance Law and Society/13 - Licensing of Models and Datasets.md",
+    "AI ML/Level 15 - Responsible AI Safety and Interpretability/140 - AI Governance Law and Society/12 - Copyright and Generative AI.md",
+    "AI ML/Level 15 - Responsible AI Safety and Interpretability/140 - AI Governance Law and Society/10 - Liability for AI Harms.md",
+    "AI ML/Level 15 - Responsible AI Safety and Interpretability/140 - AI Governance Law and Society/11 - Intellectual Property and Training Data.md",
+    "AI ML/Level 15 - Responsible AI Safety and Interpretability/140 - AI Governance Law and Society/09 - Algorithmic Impact Assessments.md",
+    "AI ML/Level 15 - Responsible AI Safety and Interpretability/140 - AI Governance Law and Society/08 - Model Evaluation and Auditing Regimes.md",
+    "AI ML/Level 15 - Responsible AI Safety and Interpretability/140 - AI Governance Law and Society/07 - AI Standards ISO and NIST.md",
+    "AI ML/Level 15 - Responsible AI Safety and Interpretability/140 - AI Governance Law and Society/06 - US AI Policy Landscape.md",
+    "AI ML/Level 15 - Responsible AI Safety and Interpretability/140 - AI Governance Law and Society/05 - GDPR and Automated Decisions.md",
+    "AI ML/Level 15 - Responsible AI Safety and Interpretability/140 - AI Governance Law and Society/04 - EU AI Act.md",
+    "AI ML/Level 15 - Responsible AI Safety and Interpretability/140 - AI Governance Law and Society/03 - Risk-Based Regulation.md",
+    "AI ML/Level 15 - Responsible AI Safety and Interpretability/140 - AI Governance Law and Society",
+    "AI ML/Level 15 - Responsible AI Safety and Interpretability/139 - AI Safety and Alignment",
+    "AI ML/Level 15 - Responsible AI Safety and Interpretability/136 - Fairness Bias and Ethics",
+    "AI ML/Level 15 - Responsible AI Safety and Interpretability/138 - Robustness and Adversarial Machine Learning",
+    "AI ML/Level 15 - Responsible AI Safety and Interpretability/137 - Privacy-Preserving Machine Learning",
+    "AI ML/Level 15 - Responsible AI Safety and Interpretability/135 - Interpretability and Explainable AI",
+    "AI ML/Level 14 - MLOps and AI Engineering/132 - Cloud AI Platforms and Infrastructure",
+    "AI ML/Level 14 - MLOps and AI Engineering/134 - AI Product Engineering and LLMOps",
+    "AI ML/Level 14 - MLOps and AI Engineering/133 - Testing CI-CD and Governance for ML",
+    "Untitled 1.canvas"
+  ]
+}

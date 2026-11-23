@@ -1,0 +1,1859 @@
+/* =====================================================================
+   PRO CYBER — professional dark UI with a controlled cyberpunk edge
+   Pairs with your original "graph-style" snippet (which owns the graph).
+   Save as <vault>/.obsidian/snippets/pro-cyber.css
+   Enable BOTH:  graph-style  +  pro-cyber   (pro-cyber after graph-style)
+   Disable:      cyberdeck, deepspace, graph-fx
+
+   Change the whole look in section 1:  --pc-cyan / --pc-violet / --pc-pink
+   Cyberpunk touches (all subtle, all static): HUD corner brackets on the
+   properties card, angled tab corners, mono micro-labels, cyan hairlines,
+   soft glow only on active/hover states, faint grid on the empty tab.
+   ===================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap');
+
+/* ---------- 1. Tokens ---------- */
+body.theme-dark {
+    --pc-cyan: #00e5ff;
+    --pc-cyan-rgb: 0, 229, 255;
+    --pc-blue: #2979ff;
+    --pc-violet: #7c4dff;
+    --pc-violet-rgb: 124, 77, 255;
+    --pc-pink: #ff4fd8;
+    --pc-orange: #ffab40;
+    --pc-green: #69f0ae;
+    --pc-red: #ff5c7a;
+    --pc-line: rgba(0,229,255,.13);
+    --pc-line-strong: rgba(0,229,255,.32);
+    --accent-h: 187;
+    --accent-s: 100%;
+    --accent-l: 50%;
+    --font-interface: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    --font-text: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    --font-monospace: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+    --background-primary: #05070d;
+    --background-primary-alt: #090d18;
+    --background-secondary: #04060b;
+    --background-secondary-alt: #070a12;
+    --background-modifier-border: var(--pc-line);
+    --background-modifier-border-hover: var(--pc-line-strong);
+    --background-modifier-border-focus: var(--pc-cyan);
+    --background-modifier-hover: rgba(0,229,255,.06);
+    --background-modifier-active-hover: rgba(0,229,255,.14);
+    --background-modifier-form-field: rgba(0,20,40,.55);
+    --background-modifier-cover: rgba(2,4,9,.72);
+    --text-normal: #dbe9f5;
+    --text-muted: #8da4b8;
+    --text-faint: #50687b;
+    --text-accent: var(--pc-cyan);
+    --text-accent-hover: #7df3ff;
+    --text-on-accent: #00131a;
+    --text-selection: rgba(0,229,255,.26);
+    --text-highlight-bg: rgba(255,171,64,.26);
+    --caret-color: var(--pc-cyan);
+    --bold-color: #ffffff;
+    --italic-color: #d3c4ff;
+    --interactive-normal: rgba(0,229,255,.07);
+    --interactive-hover: rgba(0,229,255,.15);
+    --interactive-accent: var(--pc-violet);
+    --interactive-accent-hover: #9a7bff;
+    --divider-color: var(--pc-line);
+    --divider-color-hover: var(--pc-cyan);
+    --radius-s: 4px;
+    --radius-m: 8px;
+    --radius-l: 12px;
+    --radius-xl: 16px;
+    --tab-curve: 0px;
+    --h1-font: 'Space Grotesk', 'Inter', sans-serif;
+    --h1-size: 2em;
+    --h1-weight: 700;
+    --h2-font: 'Space Grotesk', 'Inter', sans-serif;
+    --h2-size: 1.5em;
+    --h2-weight: 600;
+    --h2-color: #b9f1ff;
+    --h3-font: 'Space Grotesk', 'Inter', sans-serif;
+    --h3-size: 1.25em;
+    --h3-weight: 600;
+    --h3-color: #c2b0ff;
+    --h4-weight: 600;
+    --h4-color: #a9c0d6;
+    --h5-weight: 600;
+    --h5-color: #8da4b8;
+    --h6-weight: 600;
+    --h6-color: #6f879b;
+    --link-color: var(--pc-cyan);
+    --link-color-hover: #ffffff;
+    --link-external-color: var(--pc-violet);
+    --link-unresolved-color: var(--pc-orange);
+    --link-unresolved-opacity: .85;
+    --list-marker-color: rgba(0,229,255,.75);
+    --list-marker-color-collapsed: var(--pc-violet);
+    --indentation-guide-color: rgba(0,229,255,.08);
+    --indentation-guide-color-active: rgba(0,229,255,.45);
+    --blockquote-border-color: var(--pc-violet);
+    --blockquote-border-thickness: 2px;
+    --blockquote-background-color: rgba(124,77,255,.06);
+    --blockquote-color: #cfc6ee;
+    --checkbox-radius: 5px;
+    --checkbox-color: var(--pc-cyan);
+    --checkbox-marker-color: #00131a;
+    --code-background: rgba(124,77,255,.14);
+    --code-normal: #c9bbff;
+    --code-comment: #4d7186;
+    --code-function: #00e5ff;
+    --code-important: #ffab40;
+    --code-keyword: #ff6fdc;
+    --code-operator: #ff9170;
+    --code-property: #69f0ae;
+    --code-punctuation: #8aa6c0;
+    --code-string: #ffe082;
+    --code-tag: #ff5c7a;
+    --code-value: #b69cff;
+    --tag-background: rgba(0,229,255,.09);
+    --tag-background-hover: rgba(0,229,255,.2);
+    --tag-color: #7df3ff;
+    --tag-color-hover: #ffffff;
+    --tag-border-color: rgba(0,229,255,.32);
+    --tag-border-width: 1px;
+    --tag-radius: 999px;
+    --tag-padding-x: .7em;
+    --toggle-thumb-color: #ffffff;
+    --canvas-dot-pattern: rgba(0,229,255,.18);
+    --color-red: #ff5c7a;
+    --color-orange: #ffab40;
+    --color-yellow: #ffe082;
+    --color-green: #69f0ae;
+    --color-cyan: #00e5ff;
+    --color-blue: #2979ff;
+    --color-purple: #7c4dff;
+    --color-pink: #ff4fd8;
+    --status-bar-background: transparent;
+    --status-bar-border-width: 0px;
+    --status-bar-text-color: var(--text-faint);
+}
+
+    /* ---------- 2. Shell, ribbon, dividers ---------- */
+    body.theme-dark .titlebar,
+    body.theme-dark .titlebar-inner {
+        background: transparent;
+    }
+
+    body.theme-dark .titlebar-button:hover {
+        background: rgba(0,229,255,.12);
+    }
+
+    body.theme-dark .titlebar-button.mod-close:hover {
+        background: var(--pc-red);
+    }
+
+    body.theme-dark .workspace-ribbon.mod-left {
+        background: #03050a;
+        border-right: 1px solid var(--pc-line);
+    }
+
+    body.theme-dark .workspace-ribbon .side-dock-ribbon-action,
+    body.theme-dark .workspace-ribbon .clickable-icon {
+        border-radius: 8px;
+        color: var(--text-muted);
+        transition: background .15s ease, color .15s ease, filter .15s ease;
+    }
+
+        body.theme-dark .workspace-ribbon .side-dock-ribbon-action:hover,
+        body.theme-dark .workspace-ribbon .clickable-icon:hover {
+            color: #fff;
+            background: rgba(0,229,255,.08);
+        }
+
+        body.theme-dark .workspace-ribbon .side-dock-ribbon-action.is-active {
+            color: var(--pc-cyan);
+            background: linear-gradient(90deg, rgba(0,229,255,.16), transparent);
+            box-shadow: inset 2px 0 0 var(--pc-cyan);
+            filter: drop-shadow(0 0 5px rgba(0,229,255,.6));
+        }
+
+    body.theme-dark .workspace-leaf-resize-handle:hover {
+        background: var(--pc-cyan);
+        box-shadow: 0 0 10px rgba(0,229,255,.6);
+    }
+
+    /* ---------- 3. Tabs ---------- */
+    body.theme-dark .workspace-tab-header-container {
+        background: #03050a;
+        border-bottom: 1px solid var(--pc-line);
+        box-shadow: 0 1px 0 rgba(0,229,255,.06);
+    }
+
+    body.theme-dark .workspace-tab-header.is-active::before,
+    body.theme-dark .workspace-tab-header.is-active::after {
+        display: none;
+    }
+
+    body.theme-dark .workspace-tab-header .workspace-tab-header-inner {
+        clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 0 100%);
+        border-radius: 0;
+    }
+
+    body.theme-dark .workspace-tab-header-inner-title {
+        font-weight: 500;
+        font-size: 13px;
+        letter-spacing: .01em;
+    }
+
+    body.theme-dark .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner {
+        background: rgba(0,229,255,.07);
+    }
+
+    body.theme-dark .workspace-tab-header.is-active {
+        background: linear-gradient(180deg, rgba(0,229,255,.13), rgba(124,77,255,.04) 75%, transparent);
+        box-shadow: inset 0 -2px 0 var(--pc-cyan), 0 8px 18px -12px rgba(0,229,255,.8);
+    }
+
+        body.theme-dark .workspace-tab-header.is-active .workspace-tab-header-inner-title {
+            color: #fff;
+            text-shadow: 0 0 8px rgba(0,229,255,.55);
+        }
+
+        body.theme-dark .workspace-tab-header.is-active .workspace-tab-header-inner-icon {
+            color: var(--pc-cyan);
+        }
+
+    body.theme-dark .workspace-tab-header-inner-close-button:hover {
+        color: #fff;
+        background: var(--pc-red);
+    }
+
+    /* ---------- 4. View header + breadcrumbs (mono micro-labels) ---------- */
+    body.theme-dark .view-header {
+        background: transparent;
+        border-bottom: 1px solid var(--pc-line);
+    }
+
+    body.theme-dark .view-header-title-parent,
+    body.theme-dark .view-header-breadcrumb {
+        font-family: var(--font-monospace);
+        font-size: 11px;
+        letter-spacing: .05em;
+        color: var(--text-faint);
+    }
+
+        body.theme-dark .view-header-breadcrumb:hover {
+            color: var(--pc-cyan);
+        }
+
+    body.theme-dark .view-header-breadcrumb-separator {
+        color: var(--pc-pink);
+        opacity: .75;
+    }
+
+    body.theme-dark .view-header-title {
+        font-weight: 500;
+    }
+
+    body.theme-dark .view-actions .clickable-icon:hover,
+    body.theme-dark .view-header-nav-buttons .clickable-icon:hover {
+        color: #fff;
+        background: rgba(0,229,255,.1);
+    }
+
+    /* ---------- 5. Sidebar + file explorer ---------- */
+    body.theme-dark .workspace-split.mod-left-split .workspace-leaf-content:not([data-type="graph"]):not([data-type="localgraph"]),
+    body.theme-dark .workspace-split.mod-right-split .workspace-leaf-content:not([data-type="graph"]):not([data-type="localgraph"]) {
+        background: radial-gradient(ellipse 110% 30% at 50% 0%, rgba(124,77,255,.10), transparent 70%), linear-gradient(180deg, #04060b, #060912);
+    }
+
+    body.theme-dark .nav-folder-title,
+    body.theme-dark .nav-file-title {
+        border-radius: 6px;
+        transition: background .15s ease, color .15s ease, box-shadow .15s ease;
+    }
+
+    body.theme-dark .nav-folder-title {
+        font-weight: 500;
+        color: var(--text-muted);
+        text-shadow: none;
+    }
+
+    body.theme-dark .nav-file-title {
+        color: var(--text-muted);
+        text-shadow: none;
+    }
+
+        body.theme-dark .nav-folder-title:hover,
+        body.theme-dark .nav-file-title:hover {
+            background: rgba(0,229,255,.07);
+            color: var(--text-normal);
+            text-shadow: none;
+        }
+
+        body.theme-dark .nav-file-title.is-active {
+            background: linear-gradient(90deg, rgba(0,229,255,.18), rgba(0,229,255,.02) 80%);
+            box-shadow: inset 2px 0 0 var(--pc-cyan);
+            color: #fff;
+            text-shadow: 0 0 8px rgba(0,229,255,.5);
+            font-weight: 500;
+        }
+
+    body.theme-dark .nav-folder-children {
+        border-left: 1px solid rgba(0,229,255,.08);
+        margin-left: 8px;
+    }
+
+        body.theme-dark .nav-folder-children:hover {
+            border-left-color: rgba(0,229,255,.3);
+        }
+
+    body.theme-dark .nav-buttons-container .clickable-icon:hover {
+        color: #fff;
+        background: rgba(0,229,255,.1);
+    }
+
+    body.theme-dark .workspace-sidedock-vault-profile {
+        border-top: 1px solid var(--pc-line);
+        background: linear-gradient(180deg, transparent, rgba(0,229,255,.04));
+    }
+
+    body.theme-dark .workspace-drawer-vault-name {
+        font-family: var(--font-monospace);
+        font-size: 12px;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+        color: var(--pc-cyan);
+    }
+
+    body.theme-dark .tree-item-self {
+        border-radius: 6px;
+        transition: background .15s ease;
+    }
+
+        body.theme-dark .tree-item-self:hover {
+            background: rgba(0,229,255,.07);
+            text-shadow: none;
+        }
+
+    body.theme-dark .search-result-file-matched-text {
+        background: rgba(255,171,64,.24);
+        color: #ffe2b8;
+        border-radius: 3px;
+    }
+
+    body.theme-dark .search-result-file-match {
+        border-left: 2px solid rgba(124,77,255,.55);
+    }
+
+    body.theme-dark .tree-item-flair {
+        background: rgba(0,229,255,.1);
+        color: var(--pc-cyan);
+        border: 1px solid rgba(0,229,255,.25);
+        border-radius: 999px;
+        font-family: var(--font-monospace);
+        font-size: 10.5px;
+    }
+
+    /* ---------- 6. Editor surface ---------- */
+    body.theme-dark .workspace-leaf-content[data-type="markdown"] .view-content {
+        background-color: var(--background-primary);
+        background-image: radial-gradient(ellipse 65% 40% at 90% -5%, rgba(124,77,255,.13), transparent 70%), radial-gradient(ellipse 50% 40% at 0% 105%, rgba(0,229,255,.08), transparent 70%), radial-gradient(rgba(0,229,255,.05) 1px, transparent 1.2px);
+        background-size: auto, auto, 26px 26px;
+        background-repeat: no-repeat, no-repeat, repeat;
+    }
+
+    body.theme-dark .markdown-source-view,
+    body.theme-dark .markdown-preview-view,
+    body.theme-dark .markdown-source-view.mod-cm6 .cm-editor,
+    body.theme-dark .markdown-source-view.mod-cm6 .cm-scroller {
+        background: transparent;
+    }
+
+    body.theme-dark .cm-content {
+        caret-color: var(--pc-cyan);
+    }
+
+    body.theme-dark .cm-cursor {
+        border-left: 2px solid var(--pc-cyan) !important;
+        box-shadow: 0 0 8px rgba(0,229,255,.8);
+    }
+
+    body.theme-dark .cm-active.cm-line:not([class*="HyperMD-header"]):not(.HyperMD-codeblock) {
+        background: linear-gradient(90deg, rgba(0,229,255,.06), transparent 75%);
+        box-shadow: inset 2px 0 0 rgba(0,229,255,.45);
+    }
+
+    body.theme-dark ::selection {
+        background: rgba(0,229,255,.28);
+    }
+
+    /* ---------- 7. Headings ---------- */
+    body.theme-dark .inline-title {
+        font-family: 'Space Grotesk', 'Inter', sans-serif;
+        font-weight: 700;
+        letter-spacing: -.02em;
+        color: #f2f9ff;
+        background: none;
+        -webkit-text-fill-color: currentColor;
+        filter: none;
+        animation: none;
+    }
+
+    body.theme-dark .markdown-rendered h1,
+    body.theme-dark .markdown-source-view h1,
+    body.theme-dark .HyperMD-header-1 {
+        font-family: 'Space Grotesk', 'Inter', sans-serif;
+        font-weight: 700;
+        letter-spacing: -.02em;
+        background: linear-gradient(90deg, #7df3ff, var(--pc-cyan) 35%, #6f8cff 70%, #a78bff);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        filter: drop-shadow(0 0 8px rgba(0,229,255,.3));
+    }
+
+    body.theme-dark .markdown-rendered h2,
+    body.theme-dark .HyperMD-header-2 {
+        letter-spacing: -.01em;
+        text-shadow: 0 0 10px rgba(0,229,255,.25);
+    }
+
+    body.theme-dark .markdown-rendered h2 {
+        padding-bottom: .25em;
+        border-bottom: 1px solid transparent;
+        border-image: linear-gradient(90deg, rgba(0,229,255,.55), rgba(124,77,255,.25) 50%, transparent) 1;
+    }
+
+    body.theme-dark .markdown-rendered h3,
+    body.theme-dark .HyperMD-header-3 {
+        text-shadow: 0 0 10px rgba(124,77,255,.3);
+    }
+
+    body.theme-dark .markdown-rendered h4,
+    body.theme-dark .markdown-rendered h5,
+    body.theme-dark .markdown-rendered h6 {
+        text-shadow: none;
+    }
+
+    /* ---------- 8. Text, links, lists, tasks ---------- */
+    body.theme-dark a.internal-link,
+    body.theme-dark .cm-hmd-internal-link .cm-underline {
+        color: var(--pc-cyan);
+        text-decoration: none;
+        border-bottom: 1px dashed rgba(0,229,255,.45);
+        text-shadow: none;
+        transition: color .15s ease, border-color .15s ease, text-shadow .15s ease;
+    }
+
+        body.theme-dark a.internal-link:hover {
+            color: #fff;
+            border-bottom-style: solid;
+            border-bottom-color: var(--pc-cyan);
+            text-shadow: 0 0 10px rgba(0,229,255,.9);
+        }
+
+        body.theme-dark a.internal-link.is-unresolved {
+            color: var(--pc-orange);
+            border-bottom: 1px dotted rgba(255,171,64,.55);
+        }
+
+    body.theme-dark a.external-link {
+        color: #a78bff;
+        text-decoration-color: rgba(124,77,255,.5);
+    }
+
+    body.theme-dark .markdown-rendered mark,
+    body.theme-dark .cm-highlight {
+        background: rgba(255,171,64,.24);
+        color: #ffe6c2;
+        padding: 0 3px;
+        border-radius: 3px;
+    }
+
+    body.theme-dark .markdown-rendered hr,
+    body.theme-dark hr {
+        border: 0;
+        height: 1px;
+        margin: 2em 0;
+        background: linear-gradient(90deg, transparent, var(--pc-cyan), var(--pc-violet), transparent);
+        opacity: .55;
+    }
+
+    body.theme-dark .markdown-rendered blockquote,
+    body.theme-dark .HyperMD-quote {
+        border-radius: 0 8px 8px 0;
+    }
+
+    body.theme-dark .markdown-rendered ol > li::marker {
+        color: var(--pc-cyan);
+        font-weight: 600;
+    }
+
+    body.theme-dark .list-bullet::after {
+        box-shadow: 0 0 6px rgba(0,229,255,.6);
+    }
+
+    body.theme-dark input[type="checkbox"]:checked {
+        background-color: var(--pc-cyan);
+        border-color: var(--pc-cyan);
+        box-shadow: 0 0 10px rgba(0,229,255,.75);
+    }
+
+    body.theme-dark .task-list-item.is-checked {
+        opacity: .55;
+    }
+
+    /* ---------- 9. Properties card with HUD corner brackets ---------- */
+    body.theme-dark .metadata-container {
+        position: relative;
+        border: 1px solid rgba(0,229,255,.2);
+        border-radius: 10px;
+        padding: 10px 16px 12px;
+        background: linear-gradient(160deg, rgba(0,22,44,.5), rgba(14,8,34,.4));
+        box-shadow: inset 0 0 28px rgba(0,120,255,.06);
+    }
+
+        body.theme-dark .metadata-container::before,
+        body.theme-dark .metadata-container::after {
+            content: "";
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            pointer-events: none;
+        }
+
+        body.theme-dark .metadata-container::before {
+            top: -1px;
+            left: -1px;
+            border-top: 2px solid var(--pc-cyan);
+            border-left: 2px solid var(--pc-cyan);
+            border-top-left-radius: 10px;
+            filter: drop-shadow(0 0 4px rgba(0,229,255,.7));
+        }
+
+        body.theme-dark .metadata-container::after {
+            bottom: -1px;
+            right: -1px;
+            border-bottom: 2px solid var(--pc-violet);
+            border-right: 2px solid var(--pc-violet);
+            border-bottom-right-radius: 10px;
+            filter: drop-shadow(0 0 4px rgba(124,77,255,.7));
+        }
+
+    body.theme-dark .metadata-properties-heading {
+        font-family: var(--font-monospace);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+        color: var(--pc-cyan);
+    }
+
+    body.theme-dark .metadata-property-key,
+    body.theme-dark .metadata-property-key .metadata-property-key-input {
+        font-family: var(--font-monospace);
+        font-size: 12px;
+        color: var(--text-muted);
+    }
+
+    body.theme-dark .metadata-property-icon {
+        color: var(--pc-violet);
+    }
+
+    body.theme-dark .metadata-property:hover {
+        background: rgba(0,229,255,.04);
+        border-radius: 6px;
+    }
+
+    body.theme-dark .metadata-add-button {
+        font-family: var(--font-monospace);
+        font-size: 11px;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: var(--text-faint);
+    }
+
+        body.theme-dark .metadata-add-button:hover {
+            color: var(--pc-cyan);
+        }
+
+    /* ---------- 10. Callouts ---------- */
+    body.theme-dark .callout {
+        --callout-color: 0, 229, 255;
+        border: 1px solid rgba(var(--callout-color), .24);
+        border-left: 3px solid rgb(var(--callout-color));
+        border-radius: 4px 12px 4px 12px;
+        background: linear-gradient(135deg, rgba(var(--callout-color), .10), rgba(5,7,13,.6) 70%);
+        box-shadow: 0 0 22px -10px rgba(var(--callout-color), .6);
+        mix-blend-mode: normal;
+    }
+
+    body.theme-dark .callout-title {
+        color: rgb(var(--callout-color));
+        font-weight: 600;
+    }
+
+    body.theme-dark .callout-icon {
+        filter: drop-shadow(0 0 4px rgba(var(--callout-color), .7));
+    }
+
+    body.theme-dark .callout[data-callout="abstract"],
+    body.theme-dark .callout[data-callout="summary"],
+    body.theme-dark .callout[data-callout="tldr"] {
+        --callout-color: 41, 121, 255;
+    }
+
+    body.theme-dark .callout[data-callout="info"],
+    body.theme-dark .callout[data-callout="todo"] {
+        --callout-color: 64, 196, 255;
+    }
+
+    body.theme-dark .callout[data-callout="tip"],
+    body.theme-dark .callout[data-callout="hint"],
+    body.theme-dark .callout[data-callout="important"] {
+        --callout-color: 24, 255, 255;
+    }
+
+    body.theme-dark .callout[data-callout="success"],
+    body.theme-dark .callout[data-callout="check"],
+    body.theme-dark .callout[data-callout="done"] {
+        --callout-color: 105, 240, 174;
+    }
+
+    body.theme-dark .callout[data-callout="question"],
+    body.theme-dark .callout[data-callout="help"],
+    body.theme-dark .callout[data-callout="faq"] {
+        --callout-color: 255, 171, 64;
+    }
+
+    body.theme-dark .callout[data-callout="warning"],
+    body.theme-dark .callout[data-callout="caution"],
+    body.theme-dark .callout[data-callout="attention"] {
+        --callout-color: 255, 213, 79;
+    }
+
+    body.theme-dark .callout[data-callout="failure"],
+    body.theme-dark .callout[data-callout="fail"],
+    body.theme-dark .callout[data-callout="missing"],
+    body.theme-dark .callout[data-callout="danger"],
+    body.theme-dark .callout[data-callout="error"] {
+        --callout-color: 255, 92, 122;
+    }
+
+    body.theme-dark .callout[data-callout="bug"] {
+        --callout-color: 255, 79, 216;
+    }
+
+    body.theme-dark .callout[data-callout="example"] {
+        --callout-color: 124, 77, 255;
+    }
+
+    body.theme-dark .callout[data-callout="quote"],
+    body.theme-dark .callout[data-callout="cite"] {
+        --callout-color: 150, 170, 190;
+    }
+
+    /* ---------- 11. Code ---------- */
+    body.theme-dark code,
+    body.theme-dark .cm-inline-code {
+        border: 1px solid rgba(124,77,255,.25);
+        border-radius: 5px;
+        padding: .05em .4em;
+        font-family: var(--font-monospace);
+    }
+
+    body.theme-dark .markdown-rendered pre {
+        position: relative;
+        background: rgba(0,14,30,.7);
+        border: 1px solid rgba(0,229,255,.2);
+        border-radius: 10px;
+        padding: 28px 16px 14px !important;
+        box-shadow: inset 0 0 22px rgba(0,120,255,.07);
+    }
+
+        body.theme-dark .markdown-rendered pre::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, var(--pc-cyan), var(--pc-violet) 60%, transparent);
+            opacity: .8;
+        }
+
+        body.theme-dark .markdown-rendered pre code {
+            border: 0;
+            background: transparent;
+            padding: 0;
+        }
+
+        body.theme-dark .markdown-rendered pre[class*="language-"]::after {
+            position: absolute;
+            top: 8px;
+            left: 16px;
+            font-family: var(--font-monospace);
+            font-size: 10px;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: var(--text-faint);
+        }
+
+        body.theme-dark .markdown-rendered pre.language-python::after {
+            content: "python";
+            color: #69f0ae;
+        }
+
+        body.theme-dark .markdown-rendered pre.language-javascript::after {
+            content: "javascript";
+            color: #ffab40;
+        }
+
+        body.theme-dark .markdown-rendered pre.language-typescript::after {
+            content: "typescript";
+            color: #2979ff;
+        }
+
+        body.theme-dark .markdown-rendered pre.language-bash::after,
+        body.theme-dark .markdown-rendered pre.language-shell::after,
+        body.theme-dark .markdown-rendered pre.language-sh::after {
+            content: "shell";
+            color: #00e5ff;
+        }
+
+        body.theme-dark .markdown-rendered pre.language-json::after {
+            content: "json";
+            color: #ff6fdc;
+        }
+
+        body.theme-dark .markdown-rendered pre.language-yaml::after {
+            content: "yaml";
+            color: #7c4dff;
+        }
+
+        body.theme-dark .markdown-rendered pre.language-sql::after {
+            content: "sql";
+            color: #ffab40;
+        }
+
+        body.theme-dark .markdown-rendered pre.language-css::after {
+            content: "css";
+            color: #ff6fdc;
+        }
+
+        body.theme-dark .markdown-rendered pre.language-html::after {
+            content: "html";
+            color: #ff5c7a;
+        }
+
+    body.theme-dark .copy-code-button {
+        background: rgba(0,229,255,.08);
+        border: 1px solid rgba(0,229,255,.25);
+        border-radius: 6px;
+        color: var(--pc-cyan);
+    }
+
+        body.theme-dark .copy-code-button:hover {
+            color: #fff;
+            background: rgba(0,229,255,.2);
+        }
+
+    body.theme-dark .HyperMD-codeblock {
+        background: rgba(0,14,30,.7);
+        font-family: var(--font-monospace);
+    }
+
+    body.theme-dark .HyperMD-codeblock-begin {
+        border-radius: 10px 10px 0 0;
+        background: rgba(0,229,255,.07) !important;
+    }
+
+    body.theme-dark .HyperMD-codeblock-end {
+        border-radius: 0 0 10px 10px;
+        background: rgba(0,14,30,.7) !important;
+    }
+
+    /* ---------- 12. Tables ---------- */
+    body.theme-dark .markdown-rendered table,
+    body.theme-dark .cm-table-widget table {
+        border-collapse: separate;
+        border-spacing: 0;
+        border: 1px solid rgba(0,229,255,.2);
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    body.theme-dark .markdown-rendered th,
+    body.theme-dark .cm-table-widget th {
+        font-family: var(--font-monospace);
+        font-size: .74em;
+        font-weight: 500;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        color: var(--pc-cyan);
+        background: rgba(0,229,255,.08);
+        border-bottom: 1px solid rgba(0,229,255,.35);
+    }
+
+    body.theme-dark .markdown-rendered td,
+    body.theme-dark .cm-table-widget td {
+        border-color: rgba(0,229,255,.08);
+    }
+
+    body.theme-dark .markdown-rendered tbody tr:hover td {
+        background: rgba(124,77,255,.08);
+    }
+
+    /* ---------- 13. Tags + pills ---------- */
+    body.theme-dark a.tag,
+    body.theme-dark .cm-hashtag {
+        text-decoration: none;
+        font-size: .82em;
+        transition: background .15s ease, box-shadow .15s ease;
+    }
+
+        body.theme-dark a.tag:hover {
+            box-shadow: 0 0 12px rgba(0,229,255,.5);
+        }
+
+        body.theme-dark a.tag[href="#python-mastery"] {
+            --tag-background: rgba(124,77,255,.13);
+            --tag-color: #c2b0ff;
+            --tag-border-color: rgba(124,77,255,.45);
+        }
+
+    body.theme-dark .multi-select-pill {
+        background: rgba(0,229,255,.09);
+        border: 1px solid rgba(0,229,255,.3);
+        border-radius: 999px;
+        color: #7df3ff;
+        font-size: 12px;
+    }
+
+    /* ---------- 14. Images, embeds, popovers ---------- */
+    body.theme-dark .markdown-rendered img,
+    body.theme-dark .image-embed img {
+        border-radius: 10px;
+        border: 1px solid rgba(0,229,255,.22);
+    }
+
+    body.theme-dark .markdown-embed,
+    body.theme-dark .internal-embed:not(.image-embed) {
+        border-left: 2px solid var(--pc-violet);
+        background: rgba(124,77,255,.05);
+        border-radius: 0 10px 10px 0;
+    }
+
+    body.theme-dark .popover.hover-popover {
+        background: rgba(5,9,18,.92);
+        backdrop-filter: blur(16px) saturate(1.4);
+        border: 1px solid var(--pc-line-strong);
+        border-radius: 12px;
+        box-shadow: 0 0 30px -8px rgba(0,229,255,.4), 0 20px 50px rgba(0,0,0,.65);
+    }
+
+    /* ---------- 15. Status bar ---------- */
+    body.theme-dark .status-bar {
+        background: transparent;
+        border: 0;
+        font-family: var(--font-monospace);
+        font-size: 10.5px;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        color: var(--text-faint);
+    }
+
+    body.theme-dark .status-bar-item.mod-clickable:hover {
+        background: rgba(0,229,255,.1);
+        color: var(--pc-cyan);
+        border-radius: 6px;
+    }
+
+    /* ---------- 16. Command palette, modals, menus ---------- */
+    body.theme-dark .modal-bg {
+        background: radial-gradient(circle at 50% 30%, rgba(124,77,255,.18), rgba(2,4,9,.84));
+        backdrop-filter: blur(6px);
+    }
+
+    body.theme-dark .prompt,
+    body.theme-dark .modal {
+        background: rgba(5,9,18,.94);
+        backdrop-filter: blur(20px) saturate(1.4);
+        border: 1px solid var(--pc-line-strong) !important;
+        border-radius: 12px;
+        box-shadow: 0 0 40px -10px rgba(0,229,255,.45), 0 30px 80px rgba(0,0,0,.75);
+    }
+
+    body.theme-dark .prompt-input {
+        background: transparent;
+        border-bottom: 1px solid var(--pc-line);
+        font-family: var(--font-monospace);
+        font-size: 14.5px;
+        color: var(--pc-cyan);
+    }
+
+        body.theme-dark .prompt-input::placeholder {
+            color: var(--text-faint);
+        }
+
+    body.theme-dark .suggestion-item {
+        border-radius: 6px;
+    }
+
+        body.theme-dark .suggestion-item.is-selected {
+            background: linear-gradient(90deg, rgba(0,229,255,.2), rgba(124,77,255,.06) 80%, transparent);
+            box-shadow: inset 2px 0 0 var(--pc-cyan);
+            color: #fff;
+        }
+
+    body.theme-dark .suggestion-hotkey,
+    body.theme-dark .prompt-instruction-command {
+        font-family: var(--font-monospace);
+        font-size: 10.5px;
+        color: var(--pc-cyan);
+        background: rgba(0,229,255,.08);
+        border: 1px solid rgba(0,229,255,.3);
+        border-bottom-width: 2px;
+        border-radius: 4px;
+        padding: 1px 6px;
+    }
+
+    body.theme-dark .prompt-instructions {
+        border-top: 1px solid var(--pc-line);
+        color: var(--text-faint);
+    }
+
+    body.theme-dark .modal-title {
+        font-weight: 600;
+        color: #fff;
+        letter-spacing: 0;
+    }
+
+    body.theme-dark .menu {
+        background: rgba(5,9,18,.94);
+        backdrop-filter: blur(16px);
+        border: 1px solid var(--pc-line-strong);
+        border-radius: 10px;
+        box-shadow: 0 0 26px -8px rgba(0,229,255,.4), 0 16px 44px rgba(0,0,0,.7);
+    }
+
+    body.theme-dark .menu-item {
+        border-radius: 6px;
+    }
+
+        body.theme-dark .menu-item.selected:not(.is-disabled),
+        body.theme-dark .menu-item:hover:not(.is-disabled) {
+            background: linear-gradient(90deg, rgba(0,229,255,.18), rgba(124,77,255,.06));
+            box-shadow: inset 2px 0 0 var(--pc-cyan);
+            color: #fff;
+        }
+
+    body.theme-dark .menu-item-icon {
+        color: var(--pc-violet);
+    }
+
+    body.theme-dark .notice {
+        background: linear-gradient(135deg, rgba(0,229,255,.12), rgba(8,10,28,.95) 60%);
+        border: 1px solid var(--pc-line-strong);
+        border-left: 3px solid var(--pc-cyan);
+        border-radius: 4px 10px 4px 10px;
+        color: #e8fdff;
+        box-shadow: 0 0 24px -6px rgba(0,229,255,.5);
+    }
+
+    body.theme-dark .tooltip {
+        background: #02060f;
+        color: #c2f7ff;
+        border: 1px solid var(--pc-line-strong);
+        border-radius: 6px;
+        font-family: var(--font-monospace);
+        font-size: 11px;
+    }
+
+    /* ---------- 17. Settings + form controls ---------- */
+    body.theme-dark .vertical-tab-nav-item {
+        border-radius: 6px;
+    }
+
+        body.theme-dark .vertical-tab-nav-item:hover {
+            background: rgba(0,229,255,.06);
+        }
+
+        body.theme-dark .vertical-tab-nav-item.is-active {
+            background: linear-gradient(90deg, rgba(0,229,255,.18), transparent);
+            box-shadow: inset 2px 0 0 var(--pc-cyan);
+            color: #fff;
+        }
+
+    body.theme-dark .setting-item {
+        border-color: rgba(0,229,255,.08);
+    }
+
+    body.theme-dark .setting-item-heading .setting-item-name {
+        font-family: var(--font-monospace);
+        font-size: 11.5px;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+        color: var(--pc-cyan);
+    }
+
+    body.theme-dark button {
+        border: 1px solid rgba(0,229,255,.28);
+        border-radius: 6px;
+        background: rgba(0,229,255,.06);
+        color: #c9f6ff;
+        font-weight: 500;
+        transition: background .15s ease, border-color .15s ease, box-shadow .15s ease;
+    }
+
+        body.theme-dark button:hover {
+            background: rgba(0,229,255,.15);
+            border-color: var(--pc-cyan);
+            color: #fff;
+            box-shadow: 0 0 14px -2px rgba(0,229,255,.5);
+        }
+
+        body.theme-dark button.mod-cta {
+            background: var(--pc-cyan);
+            border-color: var(--pc-cyan);
+            color: #00131a;
+            box-shadow: 0 0 16px -2px rgba(0,229,255,.55);
+        }
+
+            body.theme-dark button.mod-cta:hover {
+                background: #5af0ff;
+                box-shadow: 0 0 22px rgba(0,229,255,.7);
+            }
+
+        body.theme-dark button.mod-warning {
+            color: var(--pc-red);
+            border-color: rgba(255,92,122,.45);
+            background: rgba(255,92,122,.08);
+        }
+
+            body.theme-dark button.mod-warning:hover {
+                background: var(--pc-red);
+                color: #1a0509;
+            }
+
+    body.theme-dark input[type="text"],
+    body.theme-dark input[type="search"],
+    body.theme-dark input[type="number"],
+    body.theme-dark input[type="password"],
+    body.theme-dark textarea,
+    body.theme-dark select,
+    body.theme-dark .dropdown {
+        background: rgba(0,20,40,.55);
+        border: 1px solid rgba(0,229,255,.2);
+        border-radius: 6px;
+        transition: border-color .15s ease, box-shadow .15s ease;
+    }
+
+        body.theme-dark input[type="text"]:focus,
+        body.theme-dark input[type="search"]:focus,
+        body.theme-dark input[type="number"]:focus,
+        body.theme-dark textarea:focus,
+        body.theme-dark select:focus {
+            border-color: var(--pc-cyan);
+            box-shadow: 0 0 0 3px rgba(0,229,255,.14);
+        }
+
+    body.theme-dark .checkbox-container {
+        background: rgba(255,255,255,.09);
+        border: 0;
+    }
+
+        body.theme-dark .checkbox-container.is-enabled {
+            background: linear-gradient(90deg, #00b8d4, var(--pc-cyan));
+            box-shadow: 0 0 12px rgba(0,229,255,.55);
+        }
+
+    body.theme-dark input[type="range"] {
+        accent-color: var(--pc-cyan);
+    }
+
+        body.theme-dark input[type="range"]::-webkit-slider-runnable-track {
+            background: linear-gradient(90deg, var(--pc-violet), var(--pc-cyan));
+            height: 3px;
+            border-radius: 3px;
+        }
+
+        body.theme-dark input[type="range"]::-webkit-slider-thumb {
+            background: #fff;
+            border: 0;
+            box-shadow: 0 0 10px var(--pc-cyan);
+        }
+
+    /* ---------- 18. Empty tab (calm, faint grid floor) ---------- */
+    body.theme-dark .workspace-leaf-content[data-type="empty"] .view-content {
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+        background: radial-gradient(ellipse 60% 45% at 50% 0%, rgba(124,77,255,.18), transparent 70%), radial-gradient(ellipse 50% 40% at 50% 110%, rgba(0,229,255,.10), transparent 70%), var(--background-primary);
+    }
+
+        body.theme-dark .workspace-leaf-content[data-type="empty"] .view-content::after {
+            content: "";
+            position: absolute;
+            left: -50%;
+            right: -50%;
+            bottom: -8%;
+            height: 42%;
+            z-index: 0;
+            pointer-events: none;
+            background: linear-gradient(rgba(0,229,255,.22) 1px, transparent 1px), linear-gradient(90deg, rgba(0,229,255,.22) 1px, transparent 1px);
+            background-size: 46px 46px;
+            transform: perspective(260px) rotateX(62deg);
+            transform-origin: 50% 100%;
+            -webkit-mask-image: linear-gradient(0deg, #000 25%, transparent 100%);
+            mask-image: linear-gradient(0deg, #000 25%, transparent 100%);
+        }
+
+    body.theme-dark .workspace-leaf-content[data-type="empty"] .empty-state-container {
+        position: relative;
+        z-index: 2;
+    }
+
+    body.theme-dark .empty-state-title {
+        font-family: 'Space Grotesk', 'Inter', sans-serif;
+        font-weight: 600;
+        color: #fff;
+    }
+
+    body.theme-dark .empty-state-action {
+        color: var(--text-muted);
+        border-radius: 6px;
+        padding: 6px 14px;
+        transition: background .15s ease, color .15s ease;
+    }
+
+        body.theme-dark .empty-state-action:hover {
+            background: rgba(0,229,255,.12);
+            color: var(--pc-cyan);
+        }
+
+    /* ---------- 19. Canvas view ---------- */
+    body.theme-dark .canvas-node-container {
+        border-radius: 6px 14px 6px 14px;
+        border: 1px solid rgba(0,229,255,.3);
+        background: rgba(5,9,18,.92);
+    }
+
+    body.theme-dark .canvas-node.is-focused .canvas-node-container,
+    body.theme-dark .canvas-node.is-selected .canvas-node-container {
+        border-color: var(--pc-cyan);
+        box-shadow: 0 0 24px -4px rgba(0,229,255,.6);
+    }
+
+    /* ---------- 20. Scrollbars ---------- */
+    body.theme-dark ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    body.theme-dark ::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    body.theme-dark ::-webkit-scrollbar-thumb {
+        background: linear-gradient(180deg, rgba(124,77,255,.7), rgba(0,229,255,.7));
+        border-radius: 8px;
+    }
+
+        body.theme-dark ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, var(--pc-violet), var(--pc-cyan));
+        }
+
+    body.theme-dark ::-webkit-scrollbar-corner {
+        background: transparent;
+    }
+
+/* ============================ END PRO CYBER ============================ */
+
+
+
+/* =====================================================================
+   NEON GRAPH — your original graph styling, graph only
+   (sections 1-8 of graph-style, unchanged; no whole-app theming)
+   Save as <vault>/.obsidian/snippets/neon-graph.css and enable it
+   together with pro-cyber. Turn OFF the old "graph-style" snippet.
+
+   Note: the old reduced-motion block is removed on purpose, so the
+   animations always play even if Windows animation effects are off.
+   PERFORMANCE: if the graph lags, delete the animation lines in
+   sections 3, 4 and 5 first.
+   ===================================================================== */
+
+/* ---------- 1. Colour variables the graph engine reads ---------- */
+body, .theme-dark, .theme-light {
+    --neon-cyan: #00e5ff;
+    --neon-blue: #2979ff;
+    --neon-violet: #7c4dff;
+    --neon-pink: #ff4fd8;
+    --neon-orange: #ffab40;
+    --neon-bg: #000000;
+    --graph-line: rgba(0, 229, 255, 0.6);
+    --graph-node: #00e5ff;
+    --graph-node-focused: #ffffff;
+    --graph-node-tag: #ffab40;
+    --graph-node-attachment: #69f0ae;
+    --graph-node-unresolved: #536dfe;
+    --graph-text: #d6fbff;
+}
+
+/* ---------- 2. Deep-space base ---------- */
+.workspace-leaf-content[data-type="graph"],
+.workspace-leaf-content[data-type="localgraph"] {
+    background-color: var(--neon-bg);
+    background-image: radial-gradient(ellipse 65% 55% at 22% 28%, rgba(0, 110, 255, 0.20), transparent 70%), radial-gradient(ellipse 60% 50% at 80% 70%, rgba(160, 60, 255, 0.19), transparent 70%), radial-gradient(ellipse 45% 40% at 55% 12%, rgba(0, 229, 255, 0.12), transparent 70%), radial-gradient(ellipse 40% 35% at 12% 85%, rgba(255, 70, 200, 0.08), transparent 70%);
+    background-repeat: no-repeat;
+}
+
+    .workspace-leaf-content[data-type="graph"] .view-content,
+    .workspace-leaf-content[data-type="localgraph"] .view-content {
+        background: transparent;
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+    }
+
+        /* ---------- 3. Moving aurora + three-depth twinkling starfield ---------- */
+        .workspace-leaf-content[data-type="graph"] .view-content::before,
+        .workspace-leaf-content[data-type="localgraph"] .view-content::before {
+            content: "";
+            position: absolute;
+            inset: -20%;
+            z-index: 0;
+            pointer-events: none;
+            background-image:
+            /* far stars */
+            radial-gradient(1px 1px at 20px 30px, rgba(255,255,255,.8), transparent 60%), radial-gradient(1px 1px at 140px 120px, rgba(170,235,255,.7), transparent 60%), radial-gradient(1px 1px at 260px 210px, rgba(220,190,255,.75), transparent 60%),
+            /* mid stars */
+            radial-gradient(1.5px 1.5px at 70px 180px, rgba(255,255,255,.9), transparent 60%), radial-gradient(1.5px 1.5px at 310px 60px, rgba(150,240,255,.85), transparent 60%),
+            /* near stars */
+            radial-gradient(2px 2px at 200px 90px, rgba(255,255,255,1), transparent 60%), radial-gradient(2px 2px at 40px 260px, rgba(190,160,255,.95), transparent 60%),
+            /* aurora ribbon */
+            conic-gradient(from 210deg at 50% 50%, rgba(0,229,255,.10), rgba(124,77,255,.12), rgba(255,79,216,.07), rgba(41,121,255,.12), rgba(0,229,255,.10));
+            background-size: 300px 260px, 380px 300px, 440px 340px, 360px 280px, 480px 360px, 520px 400px, 600px 440px, 100% 100%;
+            background-repeat: repeat, repeat, repeat, repeat, repeat, repeat, repeat, no-repeat;
+            animation: starDriftFar 240s linear infinite, starTwinkle 4.5s ease-in-out infinite, auroraSpin 90s linear infinite;
+        }
+
+@keyframes starDriftFar {
+    from {
+        background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0;
+    }
+
+    to {
+        background-position: 300px 260px, -380px 300px, 440px -340px, -360px 280px, 480px 360px, -520px -400px, 600px 440px, 0 0;
+    }
+}
+
+@keyframes starTwinkle {
+    0%, 100% {
+        opacity: .75;
+    }
+
+    35% {
+        opacity: 1;
+    }
+
+    70% {
+        opacity: .6;
+    }
+}
+
+@keyframes auroraSpin {
+    from {
+        transform: rotate(0deg) scale(1.15);
+    }
+
+    to {
+        transform: rotate(360deg) scale(1.15);
+    }
+}
+
+/* ---------- 4. The glowing canvas + slow colour drift ---------- */
+.workspace-leaf-content[data-type="graph"] canvas,
+.workspace-leaf-content[data-type="localgraph"] canvas {
+    position: relative;
+    z-index: 1;
+    mix-blend-mode: screen;
+    filter: saturate(1.6) brightness(1.2) contrast(1.1) drop-shadow(0 0 1.5px rgba(255,255,255,.95)) drop-shadow(0 0 4px rgba(0,229,255,.95)) drop-shadow(0 0 11px rgba(0,150,255,.8)) drop-shadow(0 0 24px rgba(130,70,255,.55));
+    animation: neuralPulse 6s ease-in-out infinite;
+    will-change: filter;
+}
+
+@keyframes neuralPulse {
+    0%, 100% {
+        filter: saturate(1.6) brightness(1.12) contrast(1.1) drop-shadow(0 0 1.5px rgba(255,255,255,.85)) drop-shadow(0 0 4px rgba(0,229,255,.85)) drop-shadow(0 0 9px rgba(0,150,255,.65)) drop-shadow(0 0 18px rgba(130,70,255,.4));
+    }
+
+    50% {
+        filter: saturate(1.8) brightness(1.32) contrast(1.12) drop-shadow(0 0 2px rgba(255,255,255,1)) drop-shadow(0 0 7px rgba(0,229,255,1)) drop-shadow(0 0 16px rgba(0,150,255,.95)) drop-shadow(0 0 32px rgba(170,80,255,.7));
+    }
+}
+/* colour drift is done on a wrapper-safe property so it doesn't fight the filter animation */
+.workspace-leaf-content[data-type="graph"] .view-content,
+.workspace-leaf-content[data-type="localgraph"] .view-content {
+    animation: colourDrift 40s ease-in-out infinite;
+}
+
+@keyframes colourDrift {
+    0%, 100% {
+        filter: hue-rotate(0deg);
+    }
+
+    33% {
+        filter: hue-rotate(-25deg);
+    }
+
+    66% {
+        filter: hue-rotate(38deg);
+    }
+}
+
+/* ---------- 5. Bloom overlay: bright areas bleed light ---------- */
+.workspace-leaf-content[data-type="graph"] .view-content::after,
+.workspace-leaf-content[data-type="localgraph"] .view-content::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    /* bloom: blur + boost whatever is behind, screen-blended back on top */
+    -webkit-backdrop-filter: blur(7px) brightness(1.9) contrast(1.35) saturate(1.5);
+    backdrop-filter: blur(7px) brightness(1.9) contrast(1.35) saturate(1.5);
+    mix-blend-mode: screen;
+    opacity: .38;
+    /* ---------- 6. Vignette + faint scanlines (layered on the same overlay) ---------- */
+    background: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,.85) 100%), repeating-linear-gradient(0deg, rgba(255,255,255,.02) 0, rgba(255,255,255,.02) 1px, transparent 1px, transparent 3px);
+    animation: bloomBreath 6s ease-in-out infinite;
+}
+
+@keyframes bloomBreath {
+    0%, 100% {
+        opacity: .30;
+    }
+
+    50% {
+        opacity: .48;
+    }
+}
+
+/* ---------- 7. Glass control panel ---------- */
+.workspace-leaf-content[data-type="graph"] .graph-controls,
+.workspace-leaf-content[data-type="localgraph"] .graph-controls {
+    z-index: 5;
+    background: linear-gradient(160deg, rgba(8,20,40,.62), rgba(20,8,40,.55));
+    -webkit-backdrop-filter: blur(16px) saturate(1.7);
+    backdrop-filter: blur(16px) saturate(1.7);
+    border: 1px solid transparent;
+    border-radius: 16px;
+    background-clip: padding-box;
+    box-shadow: 0 0 0 1px rgba(0,229,255,.4), 0 0 22px rgba(0,200,255,.3), 0 0 50px rgba(130,70,255,.18), inset 0 0 26px rgba(0,120,255,.14);
+    color: #dbfcff;
+    animation: panelGlow 5s ease-in-out infinite;
+}
+
+@keyframes panelGlow {
+    0%, 100% {
+        box-shadow: 0 0 0 1px rgba(0,229,255,.35), 0 0 18px rgba(0,200,255,.25), 0 0 40px rgba(130,70,255,.14), inset 0 0 22px rgba(0,120,255,.12);
+    }
+
+    50% {
+        box-shadow: 0 0 0 1px rgba(160,100,255,.55), 0 0 28px rgba(0,229,255,.4), 0 0 60px rgba(160,80,255,.28), inset 0 0 30px rgba(0,160,255,.2);
+    }
+}
+
+.graph-controls .tree-item-self,
+.graph-controls .tree-item-inner {
+    color: #c2f7ff;
+    letter-spacing: .05em;
+    transition: all .2s ease;
+}
+
+    .graph-controls .tree-item-self:hover {
+        background: rgba(0,229,255,.14);
+        text-shadow: 0 0 10px rgba(0,229,255,1);
+        transform: translateX(2px);
+    }
+
+.graph-controls .setting-item-name {
+    color: #a4f0ff;
+    text-shadow: 0 0 6px rgba(0,229,255,.5);
+}
+
+.graph-controls input[type="range"] {
+    accent-color: var(--neon-cyan);
+    filter: drop-shadow(0 0 5px rgba(0,229,255,.85));
+}
+
+    .graph-controls input[type="range"]::-webkit-slider-runnable-track {
+        background: linear-gradient(90deg, var(--neon-violet), var(--neon-cyan));
+        height: 3px;
+        border-radius: 3px;
+    }
+
+    .graph-controls input[type="range"]::-webkit-slider-thumb {
+        background: #fff;
+        box-shadow: 0 0 10px var(--neon-cyan), 0 0 22px rgba(0,229,255,.7);
+        border: none;
+        transition: transform .15s ease;
+    }
+
+        .graph-controls input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.35);
+        }
+
+.graph-controls .checkbox-container {
+    border: 1px solid rgba(0,229,255,.3);
+}
+
+    .graph-controls .checkbox-container.is-enabled {
+        background: linear-gradient(90deg, #00b8d4, var(--neon-cyan));
+        box-shadow: 0 0 14px rgba(0,229,255,.85);
+    }
+
+.graph-controls input[type="search"],
+.graph-controls input[type="text"] {
+    background: rgba(0,20,40,.65);
+    border: 1px solid rgba(0,229,255,.35);
+    color: #e8fdff;
+    border-radius: 10px;
+    transition: all .2s ease;
+}
+
+.graph-controls input:focus {
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 14px rgba(0,229,255,.65);
+}
+
+.graph-controls .clickable-icon:hover {
+    color: #fff;
+    filter: drop-shadow(0 0 7px var(--neon-cyan));
+}
+
+/* ---------- 8. Graph header + tab ---------- */
+.workspace-leaf-content[data-type="graph"] .view-header {
+    background: rgba(0,0,0,.88);
+    border-bottom: 1px solid rgba(0,229,255,.3);
+}
+
+.workspace-leaf-content[data-type="graph"] .view-header-title {
+    color: #c2f7ff;
+    text-shadow: 0 0 10px rgba(0,229,255,.8);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+.workspace-tab-header[data-type="graph"].is-active {
+    box-shadow: 0 2px 16px -2px rgba(0,229,255,.9);
+}
+
+    .workspace-tab-header[data-type="graph"].is-active .workspace-tab-header-inner-icon {
+        color: var(--neon-cyan);
+        filter: drop-shadow(0 0 7px var(--neon-cyan));
+    }
+
+
+/* =====================================================================
+   NEON NEURAL OBSIDIAN — ULTIMATE EDITION
+   Enable: Settings -> Appearance -> CSS snippets -> graph-style
+   Sections: 1 vars | 2 space background | 3 aurora + stars | 4 canvas
+   glow + colour drift | 5 bloom overlay | 6 vignette + scanlines |
+   7 control panel | 8 graph header/tab | 9 whole-app theming |
+   10 reduced motion.  Delete any section you don't want.
+   PERFORMANCE: if the graph lags, delete the animation lines in
+   sections 3, 4 and 5 first.
+   ===================================================================== */
+
+/* ---------- 1. Colour variables the graph engine reads ---------- */
+body, .theme-dark, .theme-light {
+    --neon-cyan: #00e5ff;
+    --neon-blue: #2979ff;
+    --neon-violet: #7c4dff;
+    --neon-pink: #ff4fd8;
+    --neon-orange: #ffab40;
+    --neon-bg: #000000;
+    --graph-line: rgba(0, 229, 255, 0.6);
+    --graph-node: #00e5ff;
+    --graph-node-focused: #ffffff;
+    --graph-node-tag: #ffab40;
+    --graph-node-attachment: #69f0ae;
+    --graph-node-unresolved: #536dfe;
+    --graph-text: #d6fbff;
+}
+
+/* ---------- 2. Deep-space base ---------- */
+.workspace-leaf-content[data-type="graph"],
+.workspace-leaf-content[data-type="localgraph"] {
+    background-color: var(--neon-bg);
+    background-image: radial-gradient(ellipse 65% 55% at 22% 28%, rgba(0, 110, 255, 0.20), transparent 70%), radial-gradient(ellipse 60% 50% at 80% 70%, rgba(160, 60, 255, 0.19), transparent 70%), radial-gradient(ellipse 45% 40% at 55% 12%, rgba(0, 229, 255, 0.12), transparent 70%), radial-gradient(ellipse 40% 35% at 12% 85%, rgba(255, 70, 200, 0.08), transparent 70%);
+    background-repeat: no-repeat;
+}
+
+    .workspace-leaf-content[data-type="graph"] .view-content,
+    .workspace-leaf-content[data-type="localgraph"] .view-content {
+        background: transparent;
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+    }
+
+        /* ---------- 3. Moving aurora + three-depth twinkling starfield ---------- */
+        .workspace-leaf-content[data-type="graph"] .view-content::before,
+        .workspace-leaf-content[data-type="localgraph"] .view-content::before {
+            content: "";
+            position: absolute;
+            inset: -20%;
+            z-index: 0;
+            pointer-events: none;
+            background-image:
+            /* far stars */
+            radial-gradient(1px 1px at 20px 30px, rgba(255,255,255,.8), transparent 60%), radial-gradient(1px 1px at 140px 120px, rgba(170,235,255,.7), transparent 60%), radial-gradient(1px 1px at 260px 210px, rgba(220,190,255,.75), transparent 60%),
+            /* mid stars */
+            radial-gradient(1.5px 1.5px at 70px 180px, rgba(255,255,255,.9), transparent 60%), radial-gradient(1.5px 1.5px at 310px 60px, rgba(150,240,255,.85), transparent 60%),
+            /* near stars */
+            radial-gradient(2px 2px at 200px 90px, rgba(255,255,255,1), transparent 60%), radial-gradient(2px 2px at 40px 260px, rgba(190,160,255,.95), transparent 60%),
+            /* aurora ribbon */
+            conic-gradient(from 210deg at 50% 50%, rgba(0,229,255,.10), rgba(124,77,255,.12), rgba(255,79,216,.07), rgba(41,121,255,.12), rgba(0,229,255,.10));
+            background-size: 300px 260px, 380px 300px, 440px 340px, 360px 280px, 480px 360px, 520px 400px, 600px 440px, 100% 100%;
+            background-repeat: repeat, repeat, repeat, repeat, repeat, repeat, repeat, no-repeat;
+            animation: starDriftFar 240s linear infinite, starTwinkle 4.5s ease-in-out infinite, auroraSpin 90s linear infinite;
+        }
+
+@keyframes starDriftFar {
+    from {
+        background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0;
+    }
+
+    to {
+        background-position: 300px 260px, -380px 300px, 440px -340px, -360px 280px, 480px 360px, -520px -400px, 600px 440px, 0 0;
+    }
+}
+
+@keyframes starTwinkle {
+    0%, 100% {
+        opacity: .75;
+    }
+
+    35% {
+        opacity: 1;
+    }
+
+    70% {
+        opacity: .6;
+    }
+}
+
+@keyframes auroraSpin {
+    from {
+        transform: rotate(0deg) scale(1.15);
+    }
+
+    to {
+        transform: rotate(360deg) scale(1.15);
+    }
+}
+
+/* ---------- 4. The glowing canvas + slow colour drift ---------- */
+.workspace-leaf-content[data-type="graph"] canvas,
+.workspace-leaf-content[data-type="localgraph"] canvas {
+    position: relative;
+    z-index: 1;
+    mix-blend-mode: screen;
+    filter: saturate(1.6) brightness(1.2) contrast(1.1) drop-shadow(0 0 1.5px rgba(255,255,255,.95)) drop-shadow(0 0 4px rgba(0,229,255,.95)) drop-shadow(0 0 11px rgba(0,150,255,.8)) drop-shadow(0 0 24px rgba(130,70,255,.55));
+    animation: neuralPulse 6s ease-in-out infinite;
+    will-change: filter;
+}
+
+@keyframes neuralPulse {
+    0%, 100% {
+        filter: saturate(1.6) brightness(1.12) contrast(1.1) drop-shadow(0 0 1.5px rgba(255,255,255,.85)) drop-shadow(0 0 4px rgba(0,229,255,.85)) drop-shadow(0 0 9px rgba(0,150,255,.65)) drop-shadow(0 0 18px rgba(130,70,255,.4));
+    }
+
+    50% {
+        filter: saturate(1.8) brightness(1.32) contrast(1.12) drop-shadow(0 0 2px rgba(255,255,255,1)) drop-shadow(0 0 7px rgba(0,229,255,1)) drop-shadow(0 0 16px rgba(0,150,255,.95)) drop-shadow(0 0 32px rgba(170,80,255,.7));
+    }
+}
+/* colour drift is done on a wrapper-safe property so it doesn't fight the filter animation */
+.workspace-leaf-content[data-type="graph"] .view-content,
+.workspace-leaf-content[data-type="localgraph"] .view-content {
+    animation: colourDrift 40s ease-in-out infinite;
+}
+
+@keyframes colourDrift {
+    0%, 100% {
+        filter: hue-rotate(0deg);
+    }
+
+    33% {
+        filter: hue-rotate(-25deg);
+    }
+
+    66% {
+        filter: hue-rotate(38deg);
+    }
+}
+
+/* ---------- 5. Bloom overlay: bright areas bleed light ---------- */
+.workspace-leaf-content[data-type="graph"] .view-content::after,
+.workspace-leaf-content[data-type="localgraph"] .view-content::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    /* bloom: blur + boost whatever is behind, screen-blended back on top */
+    -webkit-backdrop-filter: blur(7px) brightness(1.9) contrast(1.35) saturate(1.5);
+    backdrop-filter: blur(7px) brightness(1.9) contrast(1.35) saturate(1.5);
+    mix-blend-mode: screen;
+    opacity: .38;
+    /* ---------- 6. Vignette + faint scanlines (layered on the same overlay) ---------- */
+    background: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,.85) 100%), repeating-linear-gradient(0deg, rgba(255,255,255,.02) 0, rgba(255,255,255,.02) 1px, transparent 1px, transparent 3px);
+    animation: bloomBreath 6s ease-in-out infinite;
+}
+
+@keyframes bloomBreath {
+    0%, 100% {
+        opacity: .30;
+    }
+
+    50% {
+        opacity: .48;
+    }
+}
+
+/* ---------- 7. Glass control panel ---------- */
+.workspace-leaf-content[data-type="graph"] .graph-controls,
+.workspace-leaf-content[data-type="localgraph"] .graph-controls {
+    z-index: 5;
+    background: linear-gradient(160deg, rgba(8,20,40,.62), rgba(20,8,40,.55));
+    -webkit-backdrop-filter: blur(16px) saturate(1.7);
+    backdrop-filter: blur(16px) saturate(1.7);
+    border: 1px solid transparent;
+    border-radius: 16px;
+    background-clip: padding-box;
+    box-shadow: 0 0 0 1px rgba(0,229,255,.4), 0 0 22px rgba(0,200,255,.3), 0 0 50px rgba(130,70,255,.18), inset 0 0 26px rgba(0,120,255,.14);
+    color: #dbfcff;
+    animation: panelGlow 5s ease-in-out infinite;
+}
+
+@keyframes panelGlow {
+    0%, 100% {
+        box-shadow: 0 0 0 1px rgba(0,229,255,.35), 0 0 18px rgba(0,200,255,.25), 0 0 40px rgba(130,70,255,.14), inset 0 0 22px rgba(0,120,255,.12);
+    }
+
+    50% {
+        box-shadow: 0 0 0 1px rgba(160,100,255,.55), 0 0 28px rgba(0,229,255,.4), 0 0 60px rgba(160,80,255,.28), inset 0 0 30px rgba(0,160,255,.2);
+    }
+}
+
+.graph-controls .tree-item-self,
+.graph-controls .tree-item-inner {
+    color: #c2f7ff;
+    letter-spacing: .05em;
+    transition: all .2s ease;
+}
+
+    .graph-controls .tree-item-self:hover {
+        background: rgba(0,229,255,.14);
+        text-shadow: 0 0 10px rgba(0,229,255,1);
+        transform: translateX(2px);
+    }
+
+.graph-controls .setting-item-name {
+    color: #a4f0ff;
+    text-shadow: 0 0 6px rgba(0,229,255,.5);
+}
+
+.graph-controls input[type="range"] {
+    accent-color: var(--neon-cyan);
+    filter: drop-shadow(0 0 5px rgba(0,229,255,.85));
+}
+
+    .graph-controls input[type="range"]::-webkit-slider-runnable-track {
+        background: linear-gradient(90deg, var(--neon-violet), var(--neon-cyan));
+        height: 3px;
+        border-radius: 3px;
+    }
+
+    .graph-controls input[type="range"]::-webkit-slider-thumb {
+        background: #fff;
+        box-shadow: 0 0 10px var(--neon-cyan), 0 0 22px rgba(0,229,255,.7);
+        border: none;
+        transition: transform .15s ease;
+    }
+
+        .graph-controls input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.35);
+        }
+
+.graph-controls .checkbox-container {
+    border: 1px solid rgba(0,229,255,.3);
+}
+
+    .graph-controls .checkbox-container.is-enabled {
+        background: linear-gradient(90deg, #00b8d4, var(--neon-cyan));
+        box-shadow: 0 0 14px rgba(0,229,255,.85);
+    }
+
+.graph-controls input[type="search"],
+.graph-controls input[type="text"] {
+    background: rgba(0,20,40,.65);
+    border: 1px solid rgba(0,229,255,.35);
+    color: #e8fdff;
+    border-radius: 10px;
+    transition: all .2s ease;
+}
+
+.graph-controls input:focus {
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 14px rgba(0,229,255,.65);
+}
+
+.graph-controls .clickable-icon:hover {
+    color: #fff;
+    filter: drop-shadow(0 0 7px var(--neon-cyan));
+}
+
+/* ---------- 8. Graph header + tab ---------- */
+.workspace-leaf-content[data-type="graph"] .view-header {
+    background: rgba(0,0,0,.88);
+    border-bottom: 1px solid rgba(0,229,255,.3);
+}
+
+.workspace-leaf-content[data-type="graph"] .view-header-title {
+    color: #c2f7ff;
+    text-shadow: 0 0 10px rgba(0,229,255,.8);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+.workspace-tab-header[data-type="graph"].is-active {
+    box-shadow: 0 2px 16px -2px rgba(0,229,255,.9);
+}
+
+    .workspace-tab-header[data-type="graph"].is-active .workspace-tab-header-inner-icon {
+        color: var(--neon-cyan);
+        filter: drop-shadow(0 0 7px var(--neon-cyan));
+    }
+
+/* ---------- 9. Whole-app neon theming (delete this section to keep Obsidian stock) ---------- */
+.theme-dark {
+    --background-primary: #05070d;
+    --background-primary-alt: #080c16;
+    --background-secondary: #070a12;
+    --background-secondary-alt: #060910;
+    --background-modifier-border: rgba(0,229,255,.16);
+    --text-accent: var(--neon-cyan);
+    --text-accent-hover: #7df3ff;
+    --interactive-accent: var(--neon-violet);
+    --interactive-accent-hover: #9a7bff;
+    --text-selection: rgba(0,229,255,.28);
+}
+
+::selection {
+    background: rgba(0,229,255,.3);
+}
+
+/* sidebar tree: glow on hover + active file */
+.nav-file-title:hover, .nav-folder-title:hover {
+    background: rgba(0,229,255,.08);
+    text-shadow: 0 0 8px rgba(0,229,255,.8);
+}
+
+.nav-file-title.is-active {
+    background: linear-gradient(90deg, rgba(0,229,255,.2), transparent);
+    box-shadow: inset 2px 0 0 var(--neon-cyan);
+    text-shadow: 0 0 8px rgba(0,229,255,.9);
+}
+
+/* note view: neon headings, links, code */
+.markdown-rendered h1, .markdown-source-view h1, .HyperMD-header-1 {
+    background: linear-gradient(90deg, var(--neon-cyan), var(--neon-violet), var(--neon-pink));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 8px rgba(0,229,255,.45));
+}
+
+.markdown-rendered h2, .HyperMD-header-2 {
+    color: #9eefff;
+    text-shadow: 0 0 8px rgba(0,229,255,.4);
+}
+
+.markdown-rendered h3, .HyperMD-header-3 {
+    color: #c2a8ff;
+    text-shadow: 0 0 8px rgba(124,77,255,.4);
+}
+
+a.internal-link, .cm-hmd-internal-link .cm-underline {
+    color: var(--neon-cyan);
+    text-decoration: none;
+    border-bottom: 1px dashed rgba(0,229,255,.5);
+    text-shadow: 0 0 6px rgba(0,229,255,.45);
+    transition: all .2s ease;
+}
+
+    a.internal-link:hover {
+        color: #fff;
+        text-shadow: 0 0 12px var(--neon-cyan);
+        border-bottom-style: solid;
+    }
+
+.markdown-rendered pre, .cm-s-obsidian .HyperMD-codeblock {
+    background: rgba(0,20,40,.55);
+    border: 1px solid rgba(0,229,255,.2);
+    border-radius: 10px;
+}
+
+.markdown-rendered pre {
+    box-shadow: inset 0 0 20px rgba(0,120,255,.1);
+}
+
+/* checkboxes glow when ticked */
+input[type="checkbox"]:checked {
+    background-color: var(--neon-cyan);
+    box-shadow: 0 0 10px rgba(0,229,255,.9);
+}
+
+/* frontmatter / properties panel */
+.metadata-container {
+    border: 1px solid rgba(0,229,255,.18);
+    border-radius: 10px;
+    background: rgba(0,20,40,.35);
+}
+
+/* tabs */
+.workspace-tab-header.is-active {
+    background: linear-gradient(180deg, rgba(0,229,255,.12), transparent);
+}
+
+    .workspace-tab-header.is-active .workspace-tab-header-inner-title {
+        text-shadow: 0 0 8px rgba(0,229,255,.8);
+    }
+
+/* scrollbars */
+::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--neon-violet), var(--neon-cyan));
+    border-radius: 9px;
+    box-shadow: 0 0 8px rgba(0,229,255,.6);
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* ---------- 10. Respect reduced-motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .workspace-leaf-content[data-type="graph"] *,
+    .workspace-leaf-content[data-type="graph"] .view-content::before,
+    .workspace-leaf-content[data-type="graph"] .view-content::after,
+    .workspace-leaf-content[data-type="graph"] canvas,
+    .workspace-leaf-content[data-type="localgraph"] canvas {
+        animation: none !important;
+    }
+}
