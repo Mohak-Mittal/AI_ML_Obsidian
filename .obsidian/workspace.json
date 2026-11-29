@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "AI ML/00 - Start Here.md",
+                "file": "AI ML/Level 01 - Mathematical Foundations/001 - Linear Algebra/08 - Linear Independence.md",
                 "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "00 - Start Here"
+              "title": "08 - Linear Independence"
             }
           }
         ]
@@ -83,7 +83,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 247.10000610351562
+    "width": 267.8999938964844
   },
   "right": {
     "id": "5134e5669b7de19c",
@@ -100,7 +100,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "AI ML/00 - Start Here.md",
+                "file": "AI ML/Level 01 - Mathematical Foundations/001 - Linear Algebra/08 - Linear Independence.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -190,7 +190,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 279.9000244140625
+    "width": 403.9000244140625
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -205,9 +205,20 @@
       "bases:Create new base": false
     }
   },
-  "active": "253a4642861ca563",
+  "active": "d397008e04bc5230",
   "lastOpenFiles": [
+    "AI ML/Level 01 - Mathematical Foundations/001 - Linear Algebra/07 - Span.md",
+    "AI ML/Level 01 - Mathematical Foundations/001 - Linear Algebra/06 - Linear Combinations.md",
+    "AI ML/Level 01 - Mathematical Foundations/001 - Linear Algebra/05 - Subspaces.md",
+    "AI ML/Level 01 - Mathematical Foundations/001 - Linear Algebra/04 - Vector Spaces.md",
+    "AI ML/Level 01 - Mathematical Foundations/001 - Linear Algebra/03 - Vector Operations.md",
+    "AI ML/Level 01 - Mathematical Foundations/001 - Linear Algebra/02 - Vectors.md",
+    "AI ML/Level 01 - Mathematical Foundations/001 - Linear Algebra/01 - Scalars.md",
+    "AI ML/Level 04 - Machine Learning Fundamentals/024 - Core Machine Learning Concepts/29 - Reproducibility in ML.md",
+    "AI ML/Level 04 - Machine Learning Fundamentals/024 - Core Machine Learning Concepts/08 - Reinforcement Learning Overview.md",
     "AI ML/00 - Start Here.md",
+    "AI ML/Level 04 - Machine Learning Fundamentals/024 - Core Machine Learning Concepts/10 - Instance-Based vs Model-Based Learning.md",
+    "AI ML/Level 16 - Frameworks Datasets and Research Skills/00 - README.md",
     "AI ML/01 - Study Guide.md",
     "AI ML/Level 01 - Mathematical Foundations/00 - README.md",
     "Learning",
@@ -224,17 +235,6 @@
     "AI ML/Level 15 - Responsible AI Safety and Interpretability/140 - AI Governance Law and Society/16 - Labor Market Effects of AI.md",
     "AI ML/Level 15 - Responsible AI Safety and Interpretability/140 - AI Governance Law and Society/15 - Deepfakes and Misinformation.md",
     "AI ML/Level 15 - Responsible AI Safety and Interpretability/140 - AI Governance Law and Society/14 - Content Provenance and Watermarking.md",
-    "AI ML/Level 15 - Responsible AI Safety and Interpretability/140 - AI Governance Law and Society/13 - Licensing of Models and Datasets.md",
-    "AI ML/Level 15 - Responsible AI Safety and Interpretability/140 - AI Governance Law and Society/12 - Copyright and Generative AI.md",
-    "AI ML/Level 15 - Responsible AI Safety and Interpretability/140 - AI Governance Law and Society/10 - Liability for AI Harms.md",
-    "AI ML/Level 15 - Responsible AI Safety and Interpretability/140 - AI Governance Law and Society/11 - Intellectual Property and Training Data.md",
-    "AI ML/Level 15 - Responsible AI Safety and Interpretability/140 - AI Governance Law and Society/09 - Algorithmic Impact Assessments.md",
-    "AI ML/Level 15 - Responsible AI Safety and Interpretability/140 - AI Governance Law and Society/08 - Model Evaluation and Auditing Regimes.md",
-    "AI ML/Level 15 - Responsible AI Safety and Interpretability/140 - AI Governance Law and Society/07 - AI Standards ISO and NIST.md",
-    "AI ML/Level 15 - Responsible AI Safety and Interpretability/140 - AI Governance Law and Society/06 - US AI Policy Landscape.md",
-    "AI ML/Level 15 - Responsible AI Safety and Interpretability/140 - AI Governance Law and Society/05 - GDPR and Automated Decisions.md",
-    "AI ML/Level 15 - Responsible AI Safety and Interpretability/140 - AI Governance Law and Society/04 - EU AI Act.md",
-    "AI ML/Level 15 - Responsible AI Safety and Interpretability/140 - AI Governance Law and Society/03 - Risk-Based Regulation.md",
     "AI ML/Level 15 - Responsible AI Safety and Interpretability/140 - AI Governance Law and Society",
     "AI ML/Level 15 - Responsible AI Safety and Interpretability/139 - AI Safety and Alignment",
     "AI ML/Level 15 - Responsible AI Safety and Interpretability/136 - Fairness Bias and Ethics",
